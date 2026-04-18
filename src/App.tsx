@@ -373,7 +373,7 @@ export default function App() {
             <div className="ship ship-two pointer-events-none absolute bottom-12 right-10" />
 
             <h2 className="haunted-heading horror-font relative z-10 flex items-center gap-2 text-3xl text-[#d9ba67]">
-              <Clock3 className="h-6 w-6" /> Resgistration
+              <Clock3 className="h-6 w-6" /> Registration
             </h2>
             <div className="radar-ring relative z-10 mt-4">
               <div className="radar-dot" />
