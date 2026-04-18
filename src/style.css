@@ -1,0 +1,511 @@
+@import url("https://fonts.googleapis.com/css2?family=Creepster&family=Pirata+One&family=Inter:wght@400;500;600;700;800&display=swap");
+@import "tailwindcss";
+
+@theme {
+  --font-pirata: "Pirata One", serif;
+  --font-sans: "Inter", system-ui, sans-serif;
+}
+
+html,
+body,
+#app {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  background: #00151a;
+}
+
+.bg-video {
+  transform: scale(2.65);
+  transform-origin: center center;
+  filter: contrast(1.15) saturate(1.25) brightness(0.58) hue-rotate(-8deg);
+}
+
+@media (max-width: 1024px) {
+  .bg-video {
+    transform: scale(3.1);
+  }
+}
+
+.bg-scene-wave-bands {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 55% 84%, rgba(31, 120, 156, 0.35), transparent 48%),
+    radial-gradient(ellipse at 35% 87%, rgba(12, 81, 119, 0.35), transparent 42%),
+    repeating-linear-gradient(
+      -8deg,
+      rgba(123, 198, 239, 0.08) 0px,
+      rgba(123, 198, 239, 0.08) 2px,
+      transparent 2px,
+      transparent 14px
+    );
+  mix-blend-mode: screen;
+  animation: tide-surge 5.6s ease-in-out infinite;
+}
+
+.storm-vignette {
+  background: radial-gradient(circle at 50% 35%, transparent 0%, rgba(0, 0, 0, 0.58) 52%, rgba(0, 0, 0, 0.88) 100%);
+}
+
+.storm-waves {
+  background:
+    radial-gradient(ellipse at 20% 85%, rgba(28, 90, 126, 0.35), transparent 42%),
+    radial-gradient(ellipse at 75% 88%, rgba(16, 67, 98, 0.35), transparent 45%),
+    repeating-linear-gradient(
+      -6deg,
+      rgba(102, 172, 214, 0.06) 0px,
+      rgba(102, 172, 214, 0.06) 2px,
+      transparent 2px,
+      transparent 12px
+    );
+  animation: wave-drift 14s linear infinite;
+}
+
+.storm-fog {
+  background:
+    radial-gradient(circle at 15% 35%, rgba(165, 139, 255, 0.16), transparent 42%),
+    radial-gradient(circle at 80% 28%, rgba(212, 175, 55, 0.13), transparent 40%),
+    radial-gradient(circle at 48% 70%, rgba(143, 174, 194, 0.11), transparent 42%);
+  filter: blur(8px);
+  animation: fog-shift 11s ease-in-out infinite alternate;
+}
+
+.bg-logo-left {
+  position: absolute;
+  left: 2%;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 400px;
+  height: 400px;
+  background-image: url("/ai-ml-logo.png");
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
+  mix-blend-mode: screen;
+  filter: invert(1) opacity(0.85); /* Invert white bg to black, black logo to white. Screen removes black. */
+  pointer-events: none;
+}
+
+@media (max-width: 1024px) {
+  .bg-logo-left, .bg-logo-right {
+    opacity: 0.15;
+    width: 250px;
+    height: 250px;
+  }
+}
+
+.bg-logo-right {
+  position: absolute;
+  right: 2%;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 400px;
+  height: 400px;
+  background-image: url("/robot-logo.png");
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
+  mix-blend-mode: screen;
+  filter: grayscale(1) contrast(1.5) opacity(0.85); /* Keep white elements, dark blue bg turns black and gets screened out */
+  pointer-events: none;
+}
+
+@keyframes lightning-flash {
+  0% { opacity: 0; }
+  1% { opacity: 1; background: #fff; } /* Huge flash */
+  1.5% { opacity: 0; }
+  2.5% { opacity: 0.8; background: #fff; }
+  3% { opacity: 0; }
+  100% { opacity: 0; }
+}
+
+.lightning-effect {
+  position: fixed;
+  inset: 0;
+  background: radial-gradient(circle at center top, rgba(255, 255, 255, 0.9) 0%, transparent 80%);
+  mix-blend-mode: screen;
+  pointer-events: none;
+  z-index: 50; /* High z-index to flash over the screen */
+  animation: lightning-flash 2.5s infinite;
+}
+
+.blood-fog {
+  position: fixed;
+  inset: 0;
+  background: radial-gradient(circle at 50% 100%, rgba(180, 10, 20, 0.35), transparent 70%);
+  pointer-events: none;
+  z-index: -9;
+  mix-blend-mode: color-dodge;
+  animation: blood-pulse 6s ease-in-out infinite alternate;
+}
+
+@keyframes blood-pulse {
+  0% { opacity: 0.3; transform: scale(1); }
+  100% { opacity: 0.9; transform: scale(1.1); }
+}
+
+.haunted-title,
+.haunted-heading,
+.haunted-subtitle {
+  color: #e8cf9a;
+  text-shadow:
+    0 0 2px rgba(249, 233, 196, 0.75),
+    0 2px 0 #3a2610,
+    0 4px 0 #271908,
+    0 8px 18px rgba(0, 0, 0, 0.72);
+  letter-spacing: 0.05em;
+}
+
+.haunted-title {
+  -webkit-text-stroke: 1.6px rgba(74, 50, 24, 0.95);
+  text-transform: uppercase;
+}
+
+.haunted-heading {
+  -webkit-text-stroke: 1px rgba(74, 50, 24, 0.95);
+}
+
+.haunted-subtitle {
+  color: #f3deaa;
+  -webkit-text-stroke: 0.7px rgba(74, 50, 24, 0.95);
+}
+
+.haunted-mini {
+  color: #e9d7ad;
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  text-shadow: 0 1px 0 #26180a;
+}
+
+.horror-font {
+  font-family: "Creepster", "Pirata One", serif;
+  letter-spacing: 0.06em;
+}
+
+.haunted-skull {
+  animation: skull-haunt 2.8s ease-in-out infinite;
+  filter:
+    drop-shadow(0 0 8px rgba(245, 208, 122, 0.8))
+    drop-shadow(0 0 18px rgba(147, 104, 197, 0.55));
+}
+
+.cursed-button {
+  transition: box-shadow 220ms ease, transform 220ms ease;
+}
+
+.cursed-button:hover {
+  box-shadow: 0 0 24px rgba(212, 175, 55, 0.8);
+}
+
+.hover-tile {
+  --press-x: 50%;
+  --press-y: 50%;
+  position: relative;
+  overflow: hidden;
+  transition:
+    transform 220ms ease,
+    box-shadow 220ms ease,
+    border-color 220ms ease,
+    filter 220ms ease;
+}
+
+.hover-tile:hover {
+  transform: translateY(-4px) scale(1.01);
+  border-color: rgba(245, 213, 124, 0.85);
+  box-shadow: 0 8px 26px rgba(1, 9, 14, 0.55), 0 0 18px rgba(212, 175, 55, 0.28);
+  filter: saturate(1.12);
+}
+
+.hover-tile::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at var(--press-x) var(--press-y), rgba(255, 255, 255, 0.22), transparent 30%),
+    radial-gradient(circle, rgba(221, 237, 255, 0.2) 1px, transparent 1.8px);
+  background-size: auto, 6px 6px;
+  opacity: 0;
+  transition: opacity 180ms ease;
+}
+
+.hover-tile.tile-pressed {
+  transform-origin: var(--press-x) var(--press-y);
+  transform: scale(0.84);
+  filter: saturate(1.24) contrast(1.08);
+  box-shadow: inset 0 0 36px rgba(255, 255, 255, 0.2), 0 0 22px rgba(114, 180, 229, 0.45);
+}
+
+.hover-tile.tile-pressed > * {
+  transform-origin: var(--press-x) var(--press-y);
+  transform: scale(0.9);
+  transition: transform 180ms ease;
+}
+
+.hover-tile.tile-pressed::before {
+  opacity: 0.95;
+  animation: dot-collapse 180ms ease-out forwards;
+}
+
+svg {
+  transition: transform 200ms ease, filter 200ms ease, color 200ms ease;
+}
+
+.hover-tile:hover svg,
+.cursed-button:hover svg {
+  transform: scale(1.08);
+  filter: drop-shadow(0 0 8px rgba(212, 175, 55, 0.7));
+}
+
+.radar-ring {
+  position: relative;
+  height: 180px;
+  width: 180px;
+  margin-inline: auto;
+  border-radius: 9999px;
+  border: 1px solid rgba(212, 175, 55, 0.6);
+  background:
+    radial-gradient(circle, rgba(0, 89, 120, 0.38) 0%, rgba(3, 25, 33, 0.62) 50%, rgba(3, 16, 22, 0.96) 100%),
+    repeating-radial-gradient(circle, rgba(212, 175, 55, 0.26) 0 2px, transparent 2px 16px);
+  overflow: hidden;
+}
+
+.radar-ring::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: conic-gradient(from 15deg, transparent 0deg, rgba(212, 175, 55, 0.26) 50deg, transparent 120deg);
+  animation: sweep 4.4s linear infinite;
+}
+
+.radar-dot {
+  position: absolute;
+  top: 32%;
+  left: 58%;
+  width: 10px;
+  height: 10px;
+  border-radius: 9999px;
+  background: #f6e8bf;
+  box-shadow: 0 0 18px rgba(246, 232, 191, 0.9);
+  animation: pulse-dot 1.4s ease-in-out infinite;
+}
+
+.registration-window {
+  background:
+    linear-gradient(180deg, rgba(8, 31, 43, 0.92) 0%, rgba(5, 16, 27, 0.94) 100%);
+}
+
+.timeline-window {
+  background: rgba(6, 29, 39, 0.72);
+}
+
+.timeline-bg-motion {
+  background-image: url("/timeline-ship.png");
+  background-size: cover;
+  background-position: center;
+  opacity: 0.42;
+  filter: saturate(1.25) contrast(1.1) brightness(0.72);
+  transform-origin: center;
+  animation: timeline-drift 8.5s ease-in-out infinite alternate;
+}
+
+.timeline-bg-overlay {
+  background:
+    linear-gradient(180deg, rgba(5, 17, 24, 0.42), rgba(4, 10, 18, 0.72)),
+    repeating-linear-gradient(
+      -12deg,
+      rgba(214, 237, 255, 0.05) 0 2px,
+      transparent 2px 20px
+    );
+}
+
+.registration-wind {
+  opacity: 0.45;
+  background:
+    repeating-linear-gradient(
+      -18deg,
+      rgba(198, 223, 241, 0.08) 0 2px,
+      transparent 2px 18px
+    );
+  animation: wind-sweep 3.8s linear infinite;
+}
+
+.registration-waves {
+  background:
+    radial-gradient(ellipse at 20% 70%, rgba(66, 143, 184, 0.5), transparent 60%),
+    radial-gradient(ellipse at 80% 72%, rgba(39, 111, 151, 0.5), transparent 62%),
+    linear-gradient(180deg, rgba(6, 35, 55, 0.2), rgba(7, 22, 33, 0.7));
+  animation: heavy-wave 2.6s ease-in-out infinite;
+}
+
+.ship {
+  width: 52px;
+  height: 20px;
+  border-radius: 10px 10px 6px 6px;
+  background: linear-gradient(180deg, #3a2712 0%, #251808 100%);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.55);
+}
+
+.ship::before {
+  content: "";
+  position: absolute;
+  left: 24px;
+  bottom: 6px;
+  width: 3px;
+  height: 24px;
+  background: #2b1c0b;
+}
+
+.ship::after {
+  content: "";
+  position: absolute;
+  left: 27px;
+  bottom: 16px;
+  width: 18px;
+  height: 12px;
+  background: #d9c6a0;
+  clip-path: polygon(0 100%, 100% 50%, 0 0);
+}
+
+.ship-one {
+  animation: ship-bob 2.8s ease-in-out infinite;
+}
+
+.ship-two {
+  transform: scale(0.84);
+  animation: ship-bob 3.3s ease-in-out infinite reverse;
+}
+
+@keyframes sweep {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes wind-sweep {
+  0% {
+    transform: translateX(-10%);
+  }
+  100% {
+    transform: translateX(10%);
+  }
+}
+
+@keyframes heavy-wave {
+  0%,
+  100% {
+    transform: translateY(0) scaleX(1);
+  }
+  50% {
+    transform: translateY(-7px) scaleX(1.04);
+  }
+}
+
+@keyframes dot-collapse {
+  0% {
+    transform: scale(1);
+  }
+  100% {
+    transform: scale(1.25);
+  }
+}
+
+@keyframes ship-bob {
+  0%,
+  100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-8px) rotate(-2deg);
+  }
+}
+
+@keyframes timeline-drift {
+  0% {
+    transform: scale(1.05) translate3d(-2%, 0, 0);
+    background-position: 52% 50%;
+  }
+  100% {
+    transform: scale(1.11) translate3d(2%, -2%, 0);
+    background-position: 48% 46%;
+  }
+}
+
+@keyframes pulse-dot {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.75;
+  }
+  50% {
+    transform: scale(1.25);
+    opacity: 1;
+  }
+}
+
+@keyframes wave-drift {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(-2%, -1%, 0) scale(1.03);
+  }
+  100% {
+    transform: translate3d(-4%, 0, 0) scale(1);
+  }
+}
+
+@keyframes fog-shift {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1.02);
+    opacity: 0.55;
+  }
+  100% {
+    transform: translate3d(2%, -1.5%, 0) scale(1.1);
+    opacity: 0.88;
+  }
+}
+
+@keyframes skull-haunt {
+  0%,
+  100% {
+    transform: translateY(0) scale(1) rotate(0deg);
+    opacity: 0.75;
+  }
+  50% {
+    transform: translateY(-8px) scale(1.1) rotate(6deg);
+    opacity: 1;
+  }
+}
+
+@keyframes ship-drift {
+  0% {
+    background-position: 66% 52%;
+    transform: scale(1.2) translate3d(-2%, -1%, 0);
+  }
+  45% {
+    background-position: 63% 54%;
+    transform: scale(1.24) translate3d(1.5%, 0, 0);
+  }
+  100% {
+    background-position: 68% 53%;
+    transform: scale(1.22) translate3d(3%, -1.5%, 0);
+  }
+}
+
+@keyframes tide-surge {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0.5;
+  }
+  50% {
+    transform: translate3d(-1.5%, -1.2%, 0) scale(1.06);
+    opacity: 0.88;
+  }
+}
