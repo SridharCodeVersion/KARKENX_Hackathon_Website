@@ -23,10 +23,10 @@ type CountdownValue = {
   seconds: string;
 };
 
-const EVENT_DATE = new Date("2026-04-20T23:59:59+05:30").getTime();
+const EVENT_DATE = new Date("2026-04-21T19:38:21+05:30").getTime();
 
 const timeline = [
-  { date: "April 20", text: "Last Date for Registration (11:59 PM)" },
+  { date: "April 21", text: "Last Date for Registration (Extended till 7:38 PM)" },
   { date: "April 24", text: "Hackathon Day 1: Non-stop ideation and coding begins" },
   { date: "April 25", text: "Hackathon Day 2: Build, pitch, and final showdown" },
   { date: "April 25", text: "Grand Finale, Jury Evaluation, and Prize Ceremony" },
@@ -300,7 +300,7 @@ export default function App() {
               <li><strong>Event Window:</strong> 24-25 April, 2026.</li>
               <li><strong>Prize Pool:</strong> INR 40,000 with fierce national-level competition.</li>
               <li><strong>Mission:</strong> Build powerful real-world AI/ML solutions with measurable impact.</li>
-              <li><strong>Final Call:</strong> Registration closes on 20th April.</li>
+              <li><strong>Final Call:</strong> Registration closes on 21st April (Extended).</li>
             </ul>
           </motion.article>
 
@@ -379,7 +379,7 @@ export default function App() {
               <div className="radar-dot" />
             </div>
             <p className="relative z-10 mt-4 text-sm text-[#d6d6cb]">
-              Registration deadline pulse: <strong>20th April</strong>. Not all treasure is gold, sometimes it is the impact you create.
+              Registration deadline pulse: <strong>21st April</strong>. Not all treasure is gold, sometimes it is the impact you create.
             </p>
             {!isExpired ? (
               <a
